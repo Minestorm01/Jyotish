@@ -1,0 +1,16 @@
+# Never commit secrets / API keys
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+config.local.*
+
+# Serverless / tooling
+node_modules/
+.wrangler/
+.vercel/
+.netlify/
+dist/
+.DS_Store
+Thumbs.db

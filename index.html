@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navaratna — The Nine Gems of Jyotish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Marcellus&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0820;          /* midnight */
+    --ink2:#13102e;
+    --panel:#1a1640;
+    --panel2:#221c52;
+    --gold:#d8b25c;
+    --gold-bright:#f1d68a;
+    --gold-deep:#9c7a32;
+    --cream:#f3ead7;
+    --cream-dim:#cfc2a6;
+    --line:rgba(216,178,92,.28);
+    --ruby:#c2304a; --pearl:#e9e3d6; --coral:#e0573c; --emerald:#1f9d6b;
+    --ysapph:#e6b531; --diamond:#bfe3ef; --bsapph:#2f5bd0; --hessonite:#b3652a; --catseye:#9aa06a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Spectral',Georgia,serif;
+    color:var(--cream);
+    background:
+      radial-gradient(1200px 700px at 80% -10%, rgba(216,178,92,.10), transparent 60%),
+      radial-gradient(900px 600px at 10% 110%, rgba(47,91,208,.16), transparent 60%),
+      linear-gradient(160deg,#06051a 0%, var(--ink) 45%, var(--ink2) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* faint starfield */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, #fff6, transparent),
+      radial-gradient(1px 1px at 70% 20%, #fff5, transparent),
+      radial-gradient(1px 1px at 40% 70%, #fff4, transparent),
+      radial-gradient(1.4px 1.4px at 85% 60%, #ffe9b87a, transparent),
+      radial-gradient(1px 1px at 12% 85%, #fff5, transparent),
+      radial-gradient(1px 1px at 55% 48%, #fff3, transparent),
+      radial-gradient(1.3px 1.3px at 90% 88%, #fff4, transparent);
+    background-repeat:no-repeat;
+  }
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:54px 22px 90px}
+
+  /* ---------- header ---------- */
+  header{text-align:center;margin-bottom:18px}
+  .eyebrow{font-family:'Marcellus',serif;letter-spacing:.42em;text-transform:uppercase;
+    font-size:12px;color:var(--gold);opacity:.85;margin-bottom:14px}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(46px,8vw,86px);
+    line-height:.95;letter-spacing:.5px;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 18px rgba(216,178,92,.22))}
+  h1 .nine{font-style:italic;font-weight:500}
+  .sub{font-family:'Spectral',serif;font-weight:300;font-style:italic;color:var(--cream-dim);
+    font-size:clamp(15px,2.1vw,19px);max-width:600px;margin:14px auto 0}
+  .rule{width:min(420px,80%);height:1px;margin:30px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+  .rule::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);
+    color:var(--gold);font-size:13px;background:var(--ink);padding:0 12px}
+
+  /* ---------- panels ---------- */
+  .panel{background:linear-gradient(180deg,rgba(34,28,82,.55),rgba(20,16,46,.55));
+    border:1px solid var(--line);border-radius:18px;padding:30px 28px;
+    backdrop-filter:blur(6px);box-shadow:0 18px 50px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.04)}
+  .section-title{font-family:'Marcellus',serif;letter-spacing:.2em;text-transform:uppercase;
+    font-size:13px;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+  .section-title::before,.section-title::after{content:"";height:1px;background:var(--line);flex:1}
+
+  /* ---------- form ---------- */
+  .form{margin-top:40px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 22px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1/-1}
+  label{font-family:'Marcellus',serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+  input,select{font-family:'Spectral',serif;font-size:16px;color:var(--cream);
+    background:rgba(10,8,32,.6);border:1px solid var(--line);border-radius:10px;padding:12px 13px;width:100%}
+  input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,178,92,.15)}
+  select option{background:#13102e;color:var(--cream)}
+  .latlon{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .latlon.hidden{display:none}
+  .hint{font-size:12.5px;color:var(--cream-dim);opacity:.75;font-style:italic;margin-top:2px}
+
+  /* place search */
+  .search-wrap{position:relative}
+  .results-list{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 6px);background:#15123a;
+    border:1px solid var(--line);border-radius:11px;overflow:hidden auto;display:none;max-height:300px;
+    box-shadow:0 18px 44px rgba(0,0,0,.55)}
+  .results-list.show{display:block}
+  .res-row{padding:11px 15px;cursor:pointer;border-bottom:1px solid rgba(216,178,92,.12)}
+  .res-row:last-child{border-bottom:none}
+  .res-row:hover{background:rgba(216,178,92,.13)}
+  .res-row .rn{color:var(--cream);font-size:15.5px}
+  .res-row .rsub{color:var(--cream-dim);font-size:12.5px}
+  .res-msg{padding:13px 15px;color:var(--cream-dim);font-style:italic;font-size:14px}
+  .selected-place{margin-top:11px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--cream);
+    background:rgba(216,178,92,.08);border:1px solid var(--line);border-radius:11px;padding:11px 15px}
+  .selected-place.hidden{display:none}
+  .selected-place .pin{color:var(--gold);font-size:13px}
+  .selected-place b{color:var(--gold-bright);font-weight:500}
+  .quickchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .qchip{cursor:pointer;font-family:'Marcellus',serif;font-size:12px;letter-spacing:.05em;border:1px solid var(--line);
+    border-radius:30px;padding:6px 15px;color:var(--cream-dim);background:transparent;transition:.15s}
+  .qchip:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .manual-toggle{margin-top:14px;background:none;border:none;color:var(--gold);cursor:pointer;
+    font-family:'Spectral',serif;font-style:italic;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;padding:0}
+  .manual-box{margin-top:13px}
+  .manual-box.hidden{display:none}
+  .spinner{display:inline-block;width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--gold);
+    border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .cast{margin-top:26px;text-align:center}
+  button.cast-btn{font-family:'Marcellus',serif;letter-spacing:.22em;text-transform:uppercase;font-size:14px;
+    color:#1a1228;cursor:pointer;border:none;border-radius:40px;padding:15px 46px;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold) 60%,var(--gold-deep));
+    box-shadow:0 10px 30px rgba(216,178,92,.3), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .15s ease, box-shadow .15s ease}
+  button.cast-btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(216,178,92,.42)}
+  button.cast-btn:active{transform:translateY(0)}
+
+  /* ---------- results ---------- */
+  #results{margin-top:36px;display:none}
+  #results.show{display:block;animation:rise .7s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+  .luminaries{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:14px}
+  .lum{background:rgba(10,8,32,.5);border:1px solid var(--line);border-radius:14px;
+    padding:20px 16px;text-align:center}
+  .lum .role{font-family:'Marcellus',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .lum .sign{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--cream);margin:6px 0 2px}
+  .lum .deg{font-size:13px;color:var(--cream-dim)}
+  .lum .skt{font-style:italic;color:var(--cream-dim);font-size:13px}
+
+  .western-note{text-align:center;font-style:italic;color:var(--cream-dim);font-size:14.5px;
+    margin:18px auto 30px;max-width:640px;padding-top:18px;border-top:1px solid var(--line)}
+  .western-note b{color:var(--gold-bright);font-style:normal}
+
+  /* reading */
+  .reading{background:rgba(10,8,32,.4);border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+  .reading p{font-size:15.5px;color:var(--cream-dim);margin:0 0 15px;line-height:1.78}
+  .reading p:last-child{margin-bottom:0}
+  .reading p b{color:var(--cream);font-weight:500}
+  .reading .lead::first-letter{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:600;
+    float:left;line-height:.74;padding:8px 13px 0 0;color:var(--gold)}
+  .reading-btn{font-family:'Marcellus',serif;letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;
+    color:var(--gold);background:transparent;border:1px solid var(--gold);border-radius:34px;padding:12px 30px;
+    cursor:pointer;transition:.18s}
+  .reading-btn:hover{background:rgba(216,178,92,.12);color:var(--gold-bright)}
+  .reading-btn:disabled{opacity:.7;cursor:wait}
+  .deep{margin-top:18px;border:1px solid var(--gold);border-radius:14px;overflow:hidden;display:none}
+  .deep.show{display:block;animation:rise .5s ease both}
+  .deep .deep-head{font-family:'Marcellus',serif;letter-spacing:.2em;text-transform:uppercase;font-size:11px;
+    color:#1a1228;background:linear-gradient(90deg,var(--gold-bright),var(--gold));padding:10px 20px}
+  .deep .deep-body{padding:24px 26px}
+  .deep .deep-body p{font-size:15.5px;color:var(--cream);line-height:1.8;margin:0 0 14px;font-style:italic}
+  .deep .deep-body p:last-child{margin-bottom:0}
+
+  /* api settings */
+  .settings-toggle{margin-top:12px;background:none;border:none;color:var(--cream-dim);cursor:pointer;
+    font-family:'Spectral',serif;font-style:italic;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+  .settings-toggle:hover{color:var(--gold)}
+  .api-box{max-width:540px;margin:16px auto 0;background:rgba(10,8,32,.5);border:1px solid var(--line);
+    border-radius:13px;padding:20px 22px;text-align:left}
+  .api-box.hidden{display:none}
+  .api-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .api-row label{flex:0 0 64px;font-family:'Marcellus',serif;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--cream-dim)}
+  .api-row input,.api-row select{flex:1}
+  .remember{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--cream-dim);cursor:pointer}
+  .remember input{width:auto;flex:0 0 auto}
+  .api-note{font-size:12.5px;color:var(--cream-dim);margin-top:12px;line-height:1.62;font-style:italic}
+  .api-note b{color:var(--gold-bright);font-style:normal}
+
+  /* primary gem */
+  .primary{display:grid;grid-template-columns:130px 1fr;gap:26px;align-items:center;
+    background:linear-gradient(120deg,rgba(216,178,92,.10),rgba(34,28,82,.4));
+    border:1px solid var(--gold);border-radius:16px;padding:26px;margin-bottom:22px;
+    box-shadow:0 0 40px rgba(216,178,92,.12) inset}
+  .gem{width:104px;height:104px;margin:0 auto;border-radius:50%;position:relative;
+    box-shadow:0 8px 28px rgba(0,0,0,.5)}
+  .gem::before{content:"";position:absolute;inset:14%;border-radius:50%;
+    background:radial-gradient(circle at 34% 30%, #ffffffcc, transparent 38%),
+               radial-gradient(circle at 70% 75%, #00000055, transparent 50%);
+    mix-blend-mode:screen}
+  .gem.sm{width:62px;height:62px}
+  .ptag{font-family:'Marcellus',serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .gemname{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:600;line-height:1.05;margin:4px 0}
+  .gemname small{display:block;font-size:16px;font-style:italic;color:var(--cream-dim);font-weight:400;letter-spacing:.04em}
+  .why{font-size:15px;color:var(--cream-dim);margin:10px 0 14px}
+  .traditions{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:12px;font-family:'Marcellus',serif;letter-spacing:.05em;
+    border:1px solid var(--line);border-radius:30px;padding:5px 13px;color:var(--cream)}
+  .chip b{color:var(--gold-bright);font-weight:400}
+
+  .support{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .scard{display:flex;gap:15px;align-items:center;background:rgba(10,8,32,.45);
+    border:1px solid var(--line);border-radius:13px;padding:16px}
+  .scard .meta .ptag{margin-bottom:2px}
+  .scard .meta .nm{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;line-height:1}
+  .scard .meta .nm small{font-style:italic;color:var(--cream-dim);font-size:13px;font-weight:400}
+  .scard .meta .rl{font-size:12.5px;color:var(--cream-dim);font-style:italic;margin-top:3px}
+
+  .caution{margin-top:22px;border:1px solid rgba(216,178,92,.4);border-radius:13px;
+    padding:16px 18px;background:rgba(216,178,92,.06);font-size:14px;color:var(--cream-dim)}
+  .caution b{color:var(--gold-bright)}
+
+  /* ---------- navaratna reference ---------- */
+  .ref{margin-top:46px}
+  .gems-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .gtile{cursor:pointer;background:rgba(10,8,32,.45);border:1px solid var(--line);border-radius:14px;
+    padding:20px 16px;text-align:center;transition:transform .18s ease,border-color .18s ease,background .18s}
+  .gtile:hover{transform:translateY(-4px);border-color:var(--gold);background:rgba(34,28,82,.6)}
+  .gtile .gemname{font-size:24px;margin:12px 0 2px}
+  .gtile .planet{font-family:'Marcellus',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .gtile .tap{font-size:11px;color:var(--cream-dim);opacity:.6;margin-top:8px;font-style:italic}
+  .story{grid-column:1/-1;border:1px solid var(--gold);border-radius:14px;padding:24px 26px;
+    background:linear-gradient(120deg,rgba(216,178,92,.08),rgba(20,16,46,.6));
+    display:none;animation:rise .45s ease both}
+  .story.show{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+  .story h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;line-height:1}
+  .story h3 small{display:block;font-size:15px;font-style:italic;color:var(--gold);font-weight:400;letter-spacing:.05em;margin-top:2px}
+  .story p{font-size:15px;color:var(--cream-dim);margin:12px 0}
+  .story .traditions{margin-top:6px}
+
+  footer{margin-top:48px;font-size:13px;color:var(--cream-dim);text-align:center;line-height:1.7;opacity:.8}
+  footer .dis{max-width:720px;margin:0 auto;border-top:1px solid var(--line);padding-top:24px}
+
+  @media(max-width:720px){
+    .grid{grid-template-columns:1fr}
+    .luminaries{grid-template-columns:1fr}
+    .gems-grid{grid-template-columns:repeat(2,1fr)}
+    .primary{grid-template-columns:1fr;text-align:center}
+    .story.show{grid-template-columns:1fr;text-align:center}
+    .story .gem{margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Jyotish · The Science of Light</div>
+    <h1>Navaratna<br><span class="nine">the nine gems</span></h1>
+    <p class="sub">Enter a birth moment and the sidereal sky is rebuilt — the rising sign, the Sun and the Moon — to reveal which of the nine planetary gemstones belongs to a person.</p>
+    <div class="rule"></div>
+  </header>
+
+  <!-- INPUT -->
+  <section class="panel form">
+    <div class="section-title">The Birth Moment</div>
+    <div class="grid">
+      <div class="field">
+        <label for="date">Date of birth</label>
+        <input type="date" id="date" value="1990-08-01">
+      </div>
+      <div class="field">
+        <label for="time">Time of birth (local)</label>
+        <input type="time" id="time" value="09:00">
+        <span class="hint">Rising sign needs an accurate time — guess if unknown.</span>
+      </div>
+      <div class="field full">
+        <label for="placeSearch">Place of birth</label>
+        <div class="search-wrap">
+          <input type="text" id="placeSearch" autocomplete="off" placeholder="Type any town or city — e.g. Wagga Wagga">
+          <div class="results-list" id="placeResults"></div>
+        </div>
+        <div class="selected-place hidden" id="selectedPlace"></div>
+        <div class="quickchips" id="quickchips"></div>
+        <button type="button" class="manual-toggle" id="manualToggle">Can’t find it? Enter coordinates manually</button>
+        <div class="manual-box hidden" id="manualBox">
+          <div class="latlon">
+            <div><label for="lat">Latitude °</label><input type="number" id="lat" step="0.01" value="-35.115" placeholder="-35.115"></div>
+            <div><label for="lon">Longitude °E</label><input type="number" id="lon" step="0.01" value="147.367" placeholder="147.367"></div>
+            <div><label for="tz">UTC offset</label><input type="number" id="tz" step="0.5" value="11" placeholder="11"></div>
+          </div>
+          <span class="hint">Longitude east positive, west negative. Use the offset in force on the birth date — e.g. +11 for NSW in summer (daylight saving), +10 in winter.</span>
+        </div>
+      </div>
+    </div>
+    <div class="cast">
+      <button class="cast-btn" onclick="cast()">Cast the Gems</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="panel">
+    <div class="section-title">The Reading</div>
+    <div class="luminaries" id="luminaries"></div>
+    <div class="western-note" id="western"></div>
+
+    <div class="ptag" style="text-align:center;margin:6px 0 12px">The Portrait · Your Chart, Read</div>
+    <div class="reading" id="reading"></div>
+    <div style="text-align:center;margin:20px 0 4px">
+      <button class="reading-btn" id="deepBtn" onclick="deepReading()">✦ Summon a deeper reading</button>
+      <div><button type="button" class="settings-toggle" id="apiToggle">⚙ Reading engine &amp; API key</button></div>
+    </div>
+    <div class="api-box hidden" id="apiBox">
+      <div class="api-row">
+        <label for="provider">Engine</label>
+        <select id="provider">
+          <option value="proxy">Hosted — no key needed</option>
+          <option value="auto">Auto — Claude.ai preview only</option>
+          <option value="anthropic">Claude · Anthropic (your key)</option>
+          <option value="openai">ChatGPT · OpenAI (your key)</option>
+        </select>
+      </div>
+      <p class="api-note" id="hostedNote">Readings run through your own hosted proxy, so visitors need no key. Deploy <code>worker.js</code> and paste its URL into <code>PROXY_URL</code> near the top of <code>index.html</code> (see the README).</p>
+      <div class="api-row" id="keyRow"><label for="apiKey">Key</label><input type="password" id="apiKey" autocomplete="off" placeholder="paste your own API key — stays in your browser"></div>
+      <div class="api-row" id="modelRow"><label for="apiModel">Model</label><input type="text" id="apiModel" autocomplete="off" placeholder="(uses Claude.ai built-in)"></div>
+      <label class="remember" id="rememberRow"><input type="checkbox" id="remember"> Remember on this device (saved only in this browser)</label>
+      <p class="api-note" id="byokNote">The key is sent only to the provider you pick and is never stored anywhere but your own browser. <b>Never commit an API key to GitHub or paste one into a page you don't trust.</b> If a call fails with a model error, set the Model field to one your key can access.</p>
+    </div>
+    <div class="deep" id="deep"></div>
+
+    <div class="ptag" style="text-align:center;margin:30px 0 10px">Your Life Stone · Jeevan Ratna</div>
+    <div class="primary" id="primary"></div>
+
+    <div class="ptag" style="text-align:center;margin:26px 0 12px">Supporting Stones</div>
+    <div class="support" id="support"></div>
+
+    <div id="caution"></div>
+  </section>
+
+  <!-- NAVARATNA REFERENCE -->
+  <section class="panel ref">
+    <div class="section-title">The Navaratna · Nine Planets, Nine Stones</div>
+    <div class="gems-grid" id="gemsGrid">
+      <div class="story" id="story"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="dis">
+      Jyotish is a traditional system of meaning and symbolism, not an empirical science — read it as living mythology and craft, not prediction. The sky here is computed sidereally (Lahiri ayanāṁśa) and is accurate enough for exploration, but a finished reading for a client should be confirmed against a precise ephemeris and a trained jyotishi. And whatever the chart says, a gem is only as good as its quality: always judge clarity, colour, origin and treatment as a jeweller before anyone wears it.
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ============ HOSTED READINGS ============
+   To serve readings without visitors needing their own key, deploy the
+   Cloudflare Worker in worker.js, then paste its URL between the quotes below.
+   Leave it empty to use bring-your-own-key (or the Claude.ai preview).      */
+const PROXY_URL = "";
+
+/* ============ PLANET / GEM DATA ============ */
+const PLANETS = {
+  Sun:     {skt:"Sūrya",      gem:"Ruby",            ghi:"Manik",     color:"var(--ruby)",     metal:"Gold",            finger:"Ring",   day:"Sunday",
+            story:"The blazing king of the heavens. The Sun is the ātman — the soul, the self, the inner fire of vitality, authority and the will to lead. Its gem, the ruby, is condensed sunlight: worn to strengthen confidence, command, the heart and a robust constitution.",
+            why:"strength of self, leadership, vitality and confidence"},
+  Moon:    {skt:"Chandra",    gem:"Pearl",           ghi:"Moti",      color:"var(--pearl)",    metal:"Silver",          finger:"Little", day:"Monday",
+            story:"The cool, shape-shifting Moon governs the manas — the restless mind and the tides of feeling. Mother, nurturer, the deep well of memory. The pearl, born in water like the Moon's own element, is worn for calm, intuition and emotional steadiness.",
+            why:"a steady mind, calm emotions and intuition"},
+  Mars:    {skt:"Maṅgala",    gem:"Red Coral",       ghi:"Moonga",    color:"var(--coral)",    metal:"Gold / Copper",   finger:"Ring",   day:"Tuesday",
+            story:"Mars, son of the earth-goddess Bhūmi, is the celestial warrior — raw energy, drive, the heat in the blood. Red coral, grown slowly in the deep sea, is worn for courage, stamina, decisiveness and the will to act.",
+            why:"courage, energy, drive and resilience"},
+  Mercury: {skt:"Budha",      gem:"Emerald",         ghi:"Panna",     color:"var(--emerald)",  metal:"Gold",            finger:"Little", day:"Wednesday",
+            story:"Mercury, the quick-witted son of the Moon, rules speech, intellect, trade and dexterity. The emerald, green as new growth, is worn for sharp thinking, eloquence, learning and success in commerce.",
+            why:"intellect, communication, learning and business"},
+  Jupiter: {skt:"Bṛhaspati",  gem:"Yellow Sapphire", ghi:"Pukhraj",   color:"var(--ysapph)",   metal:"Gold",            finger:"Index",  day:"Thursday",
+            story:"Jupiter is Guru — teacher of the gods, the great benefic of wisdom, expansion and grace. Yellow sapphire, golden as his light, is worn for knowledge, prosperity, good fortune and right judgement.",
+            why:"wisdom, fortune, growth and good judgement"},
+  Venus:   {skt:"Śukra",      gem:"Diamond",         ghi:"Heera",     color:"var(--diamond)",  metal:"Platinum / Silver",finger:"Ring / Middle",day:"Friday",
+            story:"Venus is Śukra, teacher of the asuras and keeper of the secret mantra that revives the dead. He rules love, beauty, art, comfort and luxury. The diamond — hardest and most brilliant of stones — is his gem of refinement, romance and pleasure.",
+            why:"love, beauty, artistry and the finer comforts"},
+  Saturn:  {skt:"Śani",       gem:"Blue Sapphire",   ghi:"Neelam",    color:"var(--bsapph)",   metal:"Silver / Iron",   finger:"Middle", day:"Saturday",
+            story:"Saturn is Śani, the slow, stern son of the Sun — lord of time, karma and discipline, the great judge who returns to us exactly what we have earned. Blue sapphire is his gem: swift and powerful, said to lift or test a wearer almost overnight — which is why tradition insists it be trialled before it is trusted.",
+            why:"discipline, endurance, focus and the rewards of patience"},
+  Rahu:    {skt:"Rāhu",       gem:"Hessonite",       ghi:"Gomed",     color:"var(--hessonite)",metal:"Silver",          finger:"Middle", day:"Saturday",
+            story:"When gods and demons churned the ocean for the nectar of immortality, the demon Svarbhānu slipped among the gods to steal a sip. The Sun and Moon exposed him, and Viṣṇu's discus severed his head. Rāhu is that immortal head — endless hunger, obsession, the foreign and the sudden. His gem is hessonite, dark honey-coloured gomed.",
+            why:"ambition, the unconventional and protection from sudden upheaval"},
+  Ketu:    {skt:"Ketu",       gem:"Cat's Eye",       ghi:"Lehsunia",  color:"var(--catseye)",  metal:"Silver",          finger:"Middle", day:"Saturday",
+            story:"And Ketu is the rest of him — the severed body, the dragon's tail. Where Rāhu craves, Ketu renounces. He governs detachment, mysticism, flashes of insight and the path toward mokṣa, liberation. His stone is the cat's-eye, with its single shifting band of light.",
+            why:"intuition, detachment and spiritual insight"}
+};
+const GEM_ORDER = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"];
+
+const SIGNS = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const SIGN_SKT = {Aries:"Meṣa",Taurus:"Vṛṣabha",Gemini:"Mithuna",Cancer:"Karka",Leo:"Siṁha",Virgo:"Kanyā",Libra:"Tulā",Scorpio:"Vṛścika",Sagittarius:"Dhanu",Capricorn:"Makara",Aquarius:"Kumbha",Pisces:"Mīna"};
+const LORD = {Aries:"Mars",Taurus:"Venus",Gemini:"Mercury",Cancer:"Moon",Leo:"Sun",Virgo:"Mercury",Libra:"Venus",Scorpio:"Mars",Sagittarius:"Jupiter",Capricorn:"Saturn",Aquarius:"Saturn",Pisces:"Jupiter"};
+const CAUTION_GEMS = new Set(["Saturn","Venus","Rahu","Ketu"]); // blue sapphire, diamond, hessonite, cat's eye
+
+const SIGN_PROFILE = {
+  Aries:      {el:"fire", lord:"Mars",      t:"head-first, bold and direct — quick to begin and impatient to wait, happiest blazing a fresh trail"},
+  Taurus:     {el:"earth",lord:"Venus",     t:"steady, sensual and patient — loyal to people and pleasures alike, and immovable once your mind is made up"},
+  Gemini:     {el:"air",  lord:"Mercury",   t:"curious, quick-tongued and endlessly versatile — a collector of ideas who thinks out loud"},
+  Cancer:     {el:"water",lord:"the Moon",  t:"tender, protective and deeply feeling — guided by mood and memory, and fierce in defence of your own"},
+  Leo:        {el:"fire", lord:"the Sun",   t:"warm, proud and generous — born to be seen, and most alive when creating and giving from a full heart"},
+  Virgo:      {el:"earth",lord:"Mercury",   t:"precise, discerning and quietly devoted — refining and improving everything you touch"},
+  Libra:      {el:"air",  lord:"Venus",     t:"gracious, fair-minded and relational — a seeker of balance and beauty who thinks in terms of 'we'"},
+  Scorpio:    {el:"water",lord:"Mars",      t:"intense, private and magnetic — you feel everything at depth and are remade by what you survive"},
+  Sagittarius:{el:"fire", lord:"Jupiter",   t:"frank, restless and far-seeing — a philosopher-adventurer hungry for meaning and open horizons"},
+  Capricorn:  {el:"earth",lord:"Saturn",    t:"disciplined, ambitious and enduring — you climb slowly and arrive built to last"},
+  Aquarius:   {el:"air",  lord:"Saturn",    t:"independent, principled and original — loyal to ideas and the wider whole more than to the crowd"},
+  Pisces:     {el:"water",lord:"Jupiter",   t:"compassionate, dreamy and porous — an old soul who feels the currents others miss"}
+};
+let lastChart=null;
+
+const QUICK = [
+  {name:"Canberra, ACT, Australia",     lat:-35.28,  lon:149.13,  zone:"Australia/Sydney"},
+  {name:"Wagga Wagga, NSW, Australia",  lat:-35.115, lon:147.367, zone:"Australia/Sydney"},
+  {name:"Sydney, NSW, Australia",       lat:-33.87,  lon:151.21,  zone:"Australia/Sydney"},
+  {name:"New Delhi, India",             lat:28.61,   lon:77.21,   zone:"Asia/Kolkata"}
+];
+let chosen=null, searchTimer=null;
+
+/* ============ ASTRONOMY (verified) ============ */
+const D2R=Math.PI/180,R2D=180/Math.PI,n360=a=>((a%360)+360)%360;
+function julianDay(y,m,d,hUT){if(m<=2){y-=1;m+=12;}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+hUT/24+B-1524.5;}
+function ayanamsa(jd){const T=(jd-2451545)/36525;return 23.85+0.0139686*T*100;}
+function sunLon(jd){const T=(jd-2451545)/36525;const L0=n360(280.46646+36000.76983*T+3.032e-4*T*T);const M=n360(357.52911+35999.05029*T-1.537e-4*T*T)*D2R;const C=(1.914602-0.004817*T-1.4e-5*T*T)*Math.sin(M)+(0.019993-1.01e-4*T)*Math.sin(2*M)+2.89e-4*Math.sin(3*M);return n360(L0+C);}
+function moonLon(jd){const T=(jd-2451545)/36525;const Lp=218.3164477+481267.88123421*T-0.0015786*T*T;const D=(297.8501921+445267.1114034*T-0.0018819*T*T)*D2R;const M=(357.5291092+35999.0502909*T)*D2R;const Mp=(134.9633964+477198.8675055*T+0.0087414*T*T)*D2R;const F=(93.272095+483202.0175233*T)*D2R;let l=Lp;
+  l+=6.288774*Math.sin(Mp);l+=1.274027*Math.sin(2*D-Mp);l+=0.658314*Math.sin(2*D);l+=0.213618*Math.sin(2*Mp);l+=-0.185116*Math.sin(M);l+=-0.114332*Math.sin(2*F);l+=0.058793*Math.sin(2*D-2*Mp);l+=0.057066*Math.sin(2*D-M-Mp);l+=0.053322*Math.sin(2*D+Mp);l+=0.045758*Math.sin(2*D-M);l+=-0.040923*Math.sin(M-Mp);l+=-0.03472*Math.sin(D);l+=-0.030383*Math.sin(M+Mp);l+=0.015327*Math.sin(2*D-2*F);l+=-0.012528*Math.sin(Mp+2*F);l+=0.01098*Math.sin(Mp-2*F);l+=0.010675*Math.sin(4*D-Mp);l+=0.010034*Math.sin(3*Mp);return n360(l);}
+function gmst(jd){const T=(jd-2451545)/36525;return n360(280.46061837+360.98564736629*(jd-2451545)+3.87933e-4*T*T-T*T*T/38710000);}
+function ascendant(jd,lonE,lat){const eps=23.4393*D2R;const ramc=n360(gmst(jd)+lonE)*D2R;const phi=lat*D2R;let a=Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)));return n360(a*R2D);}
+const signOf=l=>SIGNS[Math.floor(n360(l)/30)];
+const degIn=l=>n360(l)%30;
+const fmtDeg=d=>{const deg=Math.floor(d),min=Math.round((d-deg)*60);return `${deg}° ${String(min).padStart(2,'0')}′`;};
+
+/* ============ UI ============ */
+const $=id=>document.getElementById(id);
+
+function initPlace(){
+  const chips=$("quickchips");
+  QUICK.forEach(q=>{const b=document.createElement("button");b.type="button";b.className="qchip";
+    b.textContent=q.name.split(",")[0];b.onclick=()=>choose(q);chips.appendChild(b);});
+  $("placeSearch").addEventListener("input",onSearchInput);
+  $("manualToggle").onclick=()=>$("manualBox").classList.toggle("hidden");
+  document.addEventListener("click",e=>{ if(!e.target.closest(".search-wrap")) $("placeResults").classList.remove("show"); });
+  choose(QUICK[0]); // sensible default
+}
+
+function onSearchInput(e){
+  const q=e.target.value.trim(); clearTimeout(searchTimer);
+  const box=$("placeResults");
+  if(q.length<2){box.classList.remove("show");box.innerHTML="";return;}
+  box.classList.add("show");
+  box.innerHTML='<div class="res-msg"><span class="spinner"></span>Searching…</div>';
+  searchTimer=setTimeout(()=>geocode(q),320);
+}
+
+async function geocode(q){
+  const box=$("placeResults");
+  try{
+    const url="https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name="+encodeURIComponent(q);
+    const data=await (await fetch(url)).json();
+    const res=data.results||[];
+    if(!res.length){ box.innerHTML='<div class="res-msg">No place found. Try a nearby larger town, or enter coordinates manually below.</div>'; return; }
+    box.innerHTML="";
+    res.forEach(p=>{
+      const sub=[p.admin1,p.country].filter(Boolean).join(", ");
+      const row=document.createElement("div");row.className="res-row";
+      row.innerHTML=`<div class="rn">${p.name}</div><div class="rsub">${sub}</div>`;
+      row.onclick=()=>choose({name:[p.name,sub].filter(Boolean).join(", "),lat:p.latitude,lon:p.longitude,zone:p.timezone});
+      box.appendChild(row);
+    });
+  }catch(err){
+    box.innerHTML='<div class="res-msg">Couldn’t reach the place lookup from here — please use “enter coordinates manually” below.</div>';
+    $("manualBox").classList.remove("hidden");
+  }
+}
+
+function choose(p){
+  chosen=p;
+  $("placeResults").classList.remove("show");
+  $("placeSearch").value="";
+  const sp=$("selectedPlace"); sp.classList.remove("hidden");
+  sp.innerHTML=`<span class="pin">◈</span><span>Born in <b>${p.name}</b>${p.zone?` &middot; ${p.zone}`:""}</span>`;
+  $("manualBox").classList.add("hidden");
+}
+
+// UTC offset (hours) of an IANA zone at a given instant — handles historical DST via Intl
+function zoneOffsetAt(zone,date){
+  const dtf=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const p={}; dtf.formatToParts(date).forEach(x=>p[x.type]=x.value);
+  let H=+p.hour; if(H===24)H=0;
+  const asUTC=Date.UTC(+p.year,+p.month-1,+p.day,H,+p.minute,+p.second);
+  return (asUTC-date.getTime())/3600000;
+}
+// resolve the offset for a local wall-clock time in a zone (iterate to settle DST edges)
+function offsetForZone(zone,y,mo,d,hh,mm){
+  let guess=Date.UTC(y,mo-1,d,hh,mm,0);
+  for(let i=0;i<2;i++){const o=zoneOffsetAt(zone,new Date(guess));guess=Date.UTC(y,mo-1,d,hh,mm,0)-o*3600000;}
+  return zoneOffsetAt(zone,new Date(guess));
+}
+function gemDot(planet,small){
+  const p=PLANETS[planet];
+  return `<div class="gem ${small?'sm':''}" style="background:radial-gradient(circle at 35% 30%, #ffffffcc, ${p.color} 42%, #00000088 105%)"></div>`;
+}
+
+function cast(){
+  const [y,m,d]=$("date").value.split("-").map(Number);
+  const [hh,mm]=$("time").value.split(":").map(Number);
+  if(!y||!m||!d){alert("Please enter a valid date of birth.");return;}
+  let place;
+  if(chosen){
+    const tz = chosen.zone ? offsetForZone(chosen.zone,y,m,d,hh||0,mm||0) : chosen.tzFixed;
+    place={lat:chosen.lat, lon:chosen.lon, tz};
+  } else if(!$("manualBox").classList.contains("hidden")){
+    place={lat:parseFloat($("lat").value)||0, lon:parseFloat($("lon").value)||0, tz:parseFloat($("tz").value)||0};
+  } else {
+    alert("Please search for and select a place of birth (or enter coordinates manually).");
+    return;
+  }
+  const hourLocal=(hh||0)+(mm||0)/60;
+  const jd=julianDay(y,m,d,hourLocal-place.tz);
+  const ay=ayanamsa(jd);
+  const sunTrop=sunLon(jd);
+  const sunSid=n360(sunTrop-ay), moonSid=n360(moonLon(jd)-ay), ascSid=n360(ascendant(jd,place.lon,place.lat)-ay);
+
+  const lagnaSign=signOf(ascSid), sunSign=signOf(sunSid), moonSign=signOf(moonSid);
+
+  // luminaries
+  $("luminaries").innerHTML=[
+    ["Lagna · Ascendant",lagnaSign,degIn(ascSid)],
+    ["Sūrya · Sun",sunSign,degIn(sunSid)],
+    ["Chandra · Moon",moonSign,degIn(moonSid)]
+  ].map(([r,s,dg])=>`<div class="lum"><div class="role">${r}</div><div class="sign">${s}</div><div class="skt">${SIGN_SKT[s]}</div><div class="deg">${fmtDeg(dg)}</div></div>`).join("");
+
+  // western vs vedic
+  const westSign=SIGNS[Math.floor(n360(sunTrop)/30)];
+  $("western").innerHTML = westSign===sunSign
+    ? `In the sidereal sky your Sun sits in <b>${sunSign}</b> — here it happens to match the familiar Western sign.`
+    : `A favourite party trick: by the Western (tropical) calendar this Sun would be <b>${westSign}</b>, but against the real backdrop of stars that Jyotish uses, it falls in <b>${sunSign}</b>. The sidereal sky has drifted about 24° over the centuries.`;
+
+  // life stone = lagna lord
+  const lagnaLord=LORD[lagnaSign];
+  $("primary").innerHTML=primaryCard(lagnaLord,lagnaSign);
+
+  // written portrait + remember the chart for a deeper AI reading
+  lastChart={lagna:lagnaSign, sun:sunSign, moon:moonSign, planet:lagnaLord,
+             planetSkt:PLANETS[lagnaLord].skt, gem:PLANETS[lagnaLord].gem};
+  $("reading").innerHTML=buildReading(lagnaSign,sunSign,moonSign,lagnaLord);
+  $("deep").classList.remove("show"); $("deep").innerHTML="";
+
+  // supporting: trine lords (5th, 9th) + moon-sign lord, deduped, excluding lagna lord
+  const li=SIGNS.indexOf(lagnaSign);
+  const fifth=SIGNS[(li+4)%12], ninth=SIGNS[(li+8)%12];
+  const roleMap=[
+    {pl:LORD[fifth], role:`Lord of your 5th house (${fifth}) — creativity, learning & joy`},
+    {pl:LORD[ninth], role:`Lord of your 9th house (${ninth}) — fortune, dharma & teachers`},
+    {pl:LORD[moonSign], role:`Lord of your Moon sign (${moonSign}) — peace of mind`}
+  ];
+  const seen=new Set([lagnaLord]); const support=[];
+  roleMap.forEach(r=>{ if(!seen.has(r.pl)){seen.add(r.pl);support.push(r);} });
+  $("support").innerHTML = support.length
+    ? support.map(r=>{const p=PLANETS[r.pl];return `<div class="scard">${gemDot(r.pl,true)}<div class="meta"><div class="ptag">${p.skt}</div><div class="nm">${p.gem} <small>${p.ghi}</small></div><div class="rl">${r.role}</div></div></div>`;}).join("")
+    : `<div class="scard" style="grid-column:1/-1"><div class="meta"><div class="rl">Your trine and Moon lords are all your ascendant lord — the life stone alone carries the load. A clean ${PLANETS[lagnaLord].gem.toLowerCase()} is a strong, simple choice.</div></div></div>`;
+
+  // caution
+  const flagged=[lagnaLord,...support.map(s=>s.pl)].filter(p=>CAUTION_GEMS.has(p));
+  $("caution").innerHTML = flagged.length
+    ? `<div class="caution"><b>Handle with care.</b> Your reading includes ${[...new Set(flagged)].map(p=>PLANETS[p].gem).join(", ")} — the four gems tradition treats as fast-acting and unpredictable (blue sapphire, diamond, hessonite, cat's-eye). Classically these are worn on a short trial first, and a jyotishi is consulted before they're committed to. Lovely stones to sell, but counsel a fitting period.</div>`
+    : "";
+
+  $("results").classList.add("show");
+  $("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function primaryCard(planet,lagnaSign){
+  const p=PLANETS[planet];
+  return `${gemDot(planet)}
+    <div>
+      <div class="ptag">${p.skt} · ruler of your rising sign, ${lagnaSign}</div>
+      <div class="gemname">${p.gem}<small>${p.ghi} · ${SIGN_SKT[lagnaSign]} lagna</small></div>
+      <div class="why">Because ${p.skt} rules the ascendant — the body, the self, the whole life — its gem is the one stone almost always safe to wear, lending ${p.why}.</div>
+      <div class="traditions">
+        <span class="chip">Metal: <b>${p.metal}</b></span>
+        <span class="chip">Finger: <b>${p.finger}</b></span>
+        <span class="chip">Day to begin: <b>${p.day}</b></span>
+      </div>
+    </div>`;
+}
+
+function buildReading(lagna,sun,moon,lord){
+  const L=SIGN_PROFILE[lagna], S=SIGN_PROFILE[sun], M=SIGN_PROFILE[moon], g=PLANETS[lord];
+  const p1=`With <b>${lagna} (${SIGN_SKT[lagna]})</b> rising — a ${L.el} sign ruled by ${L.lord} — you meet the world ${L.t}. The ascendant is the mask, the body and the very first note others hear; this is the doorway through which your whole chart steps into a room.`;
+  const p2=`Your Sun, the <b>ātman</b> or soul, sits in <b>${sun} (${SIGN_SKT[sun]})</b>. At the core — the part of you that endures when no one is watching, and the imprint of the father and of your own authority — you are ${S.t}.`;
+  const p3=`The Moon is the <b>manas</b>, your inner weather and instinct, and in Jyotish it matters most of all, for the mind is the lens the entire chart is felt through. Yours rests in <b>${moon} (${SIGN_SKT[moon]})</b>, so emotionally you are ${M.t}.`;
+  const p4=`Three layers, then: a ${L.el} way of arriving, a ${S.el} soul, a ${M.el} heart. To steady and strengthen the thread that ties them, your chart points to a single stone above the rest — the <b>${g.gem}</b>, ${g.skt}'s own condensed light — worn to nourish ${g.why}.`;
+  return `<p class="lead">${p1}</p><p>${p2}</p><p>${p3}</p><p>${p4}</p>`;
+}
+
+const DEFAULT_MODELS={anthropic:"claude-sonnet-4-6", openai:"gpt-5.4-mini"};
+
+function syncModelPlaceholder(){
+  const p=$("provider").value, m=$("apiModel");
+  m.placeholder = p==="auto" ? "(uses Claude.ai built-in)" : (DEFAULT_MODELS[p]||"model id");
+  if(p!=="auto" && !m.value.trim()) m.value=DEFAULT_MODELS[p];
+}
+function loadSettings(){
+  let s=null;
+  try{
+    s=JSON.parse(localStorage.getItem("jyotish_api")||"null");
+    if(s){
+      if(s.provider) $("provider").value=s.provider;
+      if(s.model)    $("apiModel").value=s.model;
+      if(s.remember){$("remember").checked=true; if(s.key) $("apiKey").value=s.key;}
+    }
+  }catch(e){}
+  syncModelPlaceholder();
+  return s;
+}
+function saveSettings(){
+  try{
+    if($("remember").checked){
+      localStorage.setItem("jyotish_api",JSON.stringify({
+        provider:$("provider").value, model:$("apiModel").value, key:$("apiKey").value, remember:true }));
+    } else { localStorage.removeItem("jyotish_api"); }
+  }catch(e){}
+}
+function updateApiRows(){
+  const proxy=$("provider").value==="proxy";
+  $("keyRow").style.display=proxy?"none":"flex";
+  $("modelRow").style.display=proxy?"none":"flex";
+  $("rememberRow").style.display=proxy?"none":"flex";
+  $("byokNote").style.display=proxy?"none":"block";
+  $("hostedNote").style.display=proxy?"block":"none";
+}
+function initApi(){
+  $("apiToggle").onclick=()=>$("apiBox").classList.toggle("hidden");
+  $("provider").addEventListener("change",()=>{ $("apiModel").value=""; syncModelPlaceholder(); updateApiRows(); saveSettings(); });
+  ["apiKey","apiModel"].forEach(id=>$(id).addEventListener("input",saveSettings));
+  $("remember").addEventListener("change",saveSettings);
+  const s=loadSettings();
+  if(!s || !s.provider) $("provider").value = PROXY_URL ? "proxy" : "auto";
+  syncModelPlaceholder(); updateApiRows();
+}
+
+async function callLLM(prompt){
+  const provider=$("provider").value, key=$("apiKey").value.trim();
+  const model=$("apiModel").value.trim() || DEFAULT_MODELS[provider];
+  if(provider==="proxy"){
+    if(!PROXY_URL) throw {msg:"No hosted proxy configured yet. Set PROXY_URL near the top of index.html, or pick a provider and use your own key."};
+    const r=await fetch(PROXY_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt})});
+    const d=await r.json().catch(()=>({}));
+    if(d.error) throw {msg:d.error};
+    if(!d.text) throw {msg:"The proxy returned no reading — check the Worker logs and that a provider key secret is set."};
+    return d.text.trim();
+  }
+  if(provider==="anthropic"){
+    if(!key) throw {msg:"Choose ⚙ settings and paste your Anthropic API key first."};
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",
+      headers:{"content-type":"application/json","x-api-key":key,
+               "anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model,max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+    const d=await r.json();
+    if(d.error) throw {msg:(d.error.message||"Anthropic API error")};
+    return (d.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n\n").trim();
+  }
+  if(provider==="openai"){
+    if(!key) throw {msg:"Choose ⚙ settings and paste your OpenAI API key first."};
+    const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",
+      headers:{"content-type":"application/json","Authorization":"Bearer "+key},
+      body:JSON.stringify({model,max_completion_tokens:1000,messages:[{role:"user",content:prompt}]})});
+    const d=await r.json();
+    if(d.error) throw {msg:(d.error.message||"OpenAI API error")};
+    return ((((d.choices||[])[0]||{}).message||{}).content||"").trim();
+  }
+  // auto: the keyless proxy — only works inside the Claude.ai preview
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+  const d=await r.json().catch(()=>({}));
+  if(!d.content) throw {msg:"No API key set. Open ⚙ settings and add a Claude or OpenAI key — the keyless mode only works inside the Claude.ai preview."};
+  return (d.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n\n").trim();
+}
+
+async function deepReading(){
+  if(!lastChart){ alert("Cast the gems first."); return; }
+  const btn=$("deepBtn"), out=$("deep"), c=lastChart;
+  saveSettings();
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span>Consulting the planets…';
+  out.classList.remove("show"); out.innerHTML="";
+  const prompt=
+`Cast a warm, vivid Jyotish (Vedic astrology) reading for this sidereal birth chart, written directly to the person as "you".
+
+Ascendant / Lagna: ${c.lagna}
+Sun (atman / soul): ${c.sun}
+Moon (manas / mind): ${c.moon}
+Lord of the ascendant: ${c.planet}
+Recommended life stone: ${c.gem} — the gem of ${c.planetSkt} (${c.planet})
+
+Write about three short paragraphs of flowing prose (no headings, no lists). Draw on the classical meanings of these placements and add a little mythic colour. Focus on temperament, natural gifts, and one gentle growth edge. In the last paragraph, give one or two sentences on how wearing the ${c.gem} is traditionally meant to support this person. Keep the tone reflective and symbolic — a mirror for self-knowledge, not fortune-telling. Do not make alarming or deterministic claims about health, death, money, or specific future events.`;
+  try{
+    const text=await callLLM(prompt);
+    if(!text) throw {msg:"The model returned an empty reading — try again."};
+    const paras=text.split(/\n\n+/).map(t=>`<p>${t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</p>`).join("");
+    out.innerHTML=`<div class="deep-head">A Deeper Reading · drawn in this moment</div><div class="deep-body">${paras}</div>`;
+    out.classList.add("show");
+  }catch(e){
+    const msg=(e&&e.msg)?e.msg:"The deeper reading couldn't be summoned — check your key/model in ⚙ settings, or your connection.";
+    out.innerHTML=`<div class="deep-body"><p style="font-style:normal;color:var(--cream-dim)">${msg.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</p></div>`;
+    out.classList.add("show");
+  }finally{
+    btn.disabled=false; btn.innerHTML="✦ Summon a deeper reading";
+  }
+  out.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* navaratna reference grid */
+function initGems(){
+  const grid=$("gemsGrid"); const story=$("story");
+  GEM_ORDER.forEach(planet=>{
+    const p=PLANETS[planet];
+    const t=document.createElement("div");
+    t.className="gtile";
+    t.innerHTML=`${gemDot(planet,true)}<div class="gemname">${p.gem}</div><div class="planet">${p.skt} · ${planet}</div><div class="tap">tap for the tale</div>`;
+    t.onclick=()=>showStory(planet);
+    grid.insertBefore(t,story);
+  });
+}
+function showStory(planet){
+  const p=PLANETS[planet]; const s=$("story");
+  s.innerHTML=`${gemDot(planet)}
+    <div>
+      <h3>${p.gem}<small>${p.ghi} · ${p.skt} (${planet})</small></h3>
+      <p>${p.story}</p>
+      <div class="traditions">
+        <span class="chip">Metal: <b>${p.metal}</b></span>
+        <span class="chip">Finger: <b>${p.finger}</b></span>
+        <span class="chip">Day: <b>${p.day}</b></span>
+      </div>
+    </div>`;
+  s.classList.add("show");
+  s.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+initPlace(); initGems(); initApi();
+</script>
+</body>
+</html>

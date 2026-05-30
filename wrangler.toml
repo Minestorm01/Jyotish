@@ -1,0 +1,12 @@
+name = "navaratna-reading-proxy"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Optional: override the default model. The provider is chosen automatically
+# by which secret you set (ANTHROPIC_KEY -> Claude, otherwise OPENAI_KEY -> OpenAI).
+# [vars]
+# MODEL = "gpt-4o-mini"
+
+# Secrets are NOT stored here. Set them from the terminal so they never hit git:
+#   npx wrangler secret put OPENAI_KEY
+#   npx wrangler secret put ANTHROPIC_KEY
